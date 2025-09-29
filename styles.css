@@ -1,0 +1,128 @@
+:root{
+  --bg: #f4f4f4;
+  --panel: #ffffff;
+  --accent: #007bff;
+  --text: #222;
+  --muted: #666;
+  --toolbar-bg: linear-gradient(90deg,var(--accent), #0056b3);
+}
+
+.dark{
+  --bg: #121217;
+  --panel: #18181b;
+  --accent: #4f8cff;
+  --text: #e8e8e8;
+  --muted: #b8b8b8;
+  --toolbar-bg: linear-gradient(90deg,var(--accent), #2b5ebf);
+}
+
+*{box-sizing: border-box}
+body{
+  font-family: "Segoe UI", Arial, sans-serif;
+  margin:0;
+  padding:20px;
+  background:var(--bg);
+  color:var(--text);
+}
+.toolbar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  padding:12px;
+  align-items:center;
+  border-radius:10px;
+  background:var(--toolbar-bg);
+  box-shadow:0 6px 18px rgba(0,0,0,0.12);
+  color:white;
+  margin-bottom:18px;
+}
+
+.toolbar select,
+.toolbar input[type="color"]{
+  padding:8px;
+  border-radius:6px;
+  border:none;
+  font-size:14px;
+  margin-right:6px;
+}
+
+.tool-btn{
+  padding:8px 10px;
+  border-radius:6px;
+  border:none;
+  cursor:pointer;
+  font-weight:600;
+  background:rgba(255,255,255,0.95);
+  color:var(--accent);
+}
+.editor{
+  background:var(--panel);
+  padding:20px;
+  min-height:520px;
+  border-radius:10px;
+  box-shadow:0 6px 22px rgba(0,0,0,0.08);
+  width:85%;
+  max-width:1100px;
+  margin:0 auto 18px auto;
+  font-size:16px;
+  line-height:1.6;
+  color:var(--text);
+  overflow-wrap:break-word;
+  white-space:pre-wrap;
+}
+.page-break{
+  height:0;
+  margin:20px 0;
+  padding:0;
+  border-top:2px dashed rgba(0,0,0,0.12);
+  position:relative;
+}
+.page-break::after{
+  content:"--- Page Break ---";
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  top:-12px;
+  font-size:12px;
+  color:var(--muted);
+  background:transparent;
+  padding:2px 6px;
+}
+@media print{
+  .page-break{page-break-after: always; break-after: page;}
+}
+.inserted-table td{
+  padding:8px;
+  border:1px solid #999;
+}
+.export-buttons{
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-bottom:30px;
+}
+.export-buttons button{
+  padding:10px 16px;
+  border-radius:8px;
+  border:none;
+  cursor:pointer;
+  background:var(--accent);
+  color:white;
+  font-weight:700;
+}
+
+#autosaveStatus{
+  color: white;
+  margin-left:6px;
+  font-weight:700;
+}
+@media (max-width:900px){
+  .editor{width:95%}
+  .toolbar{justify-content:center}
+}
+.pdf-wrapper{
+  background:var(--panel);
+  color:var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+}

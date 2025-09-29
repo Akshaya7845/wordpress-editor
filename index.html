@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WordPress Content Exporter</title>
+
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+  <div class="toolbar" id="toolbar"></div>
+  <div class="metadata" style="display:flex; gap:12px; justify-content:center; margin-bottom:14px;">
+    <input type="text" id="docTitle" placeholder="Document Title" style="padding:10px; border-radius:6px; border:1px solid #ccc;">
+    <input type="text" id="docAuthor" placeholder="Author Name" style="padding:10px; border-radius:6px; border:1px solid #ccc;">
+  </div>
+  <div id="editor" contenteditable="true" class="editor" spellcheck="true">
+    <h1>Start writing your content here...</h1>
+  </div>
+  <div class="export-buttons">
+    <button id="previewBtn"> Preview</button>
+    <button id="exportDocBtn"> Export as Word</button>
+    <button id="exportPdfBtn"> Export as PDF</button>
+    <button id="copyPlainTextBtn">Copy as Plain Text</button>
+    <button id="copyHTMLBtn">Copy as HTML</button>
+    <button id="clearFormattingBtn">Clear Formatting</button>
+    <button id="resetContentBtn">Reset Content</button>
+  </div>
+  <input id="imageFileInput" type="file" accept="image/*" style="display:none">
+  <script src="script.js"></script>
+</body>
+</html>
