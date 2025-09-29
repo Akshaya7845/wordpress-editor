@@ -179,39 +179,46 @@ class Editor {
     this.toolbar.appendChild(previewBtn);
   }
 
-  addEventListeners() {
-    this.editor.addEventListener("input", () => this.scheduleAutoSave());
-    const fileInput = document.getElementById("imageFileInput");
-    if (fileInput) {
-      fileInput.addEventListener("change", (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          document.execCommand("insertImage", false, ev.target.result);
-        };
-        reader.readAsDataURL(file);
-        fileInput.value = "";
-      });
-    }
-    const exportDocBtn = document.getElementById("exportDocBtn");
-    const exportPdfBtn = document.getElementById("exportPdfBtn");
-    const copyPlainTextBtn = document.getElementById("copyPlainTextBtn");
-    const copyHTMLBtn = document.getElementById("copyHTMLBtn");
-    const resetContentBtn = document.getElementById("resetContentBtn");
-    const clearFormattingBtn = document.getElementById("clearFormattingBtn");
+ addEventListeners() {
+  const exportDocBtn = document.getElementById("exportDocBtn");
+  const exportPdfBtn = document.getElementById("exportPdfBtn");
+  const previewBtn = document.getElementById("previewBtn");
 
-    if (exportDocBtn) exportDocBtn.addEventListener("click", () => Exporter.exportAsWord());
-    if (exportPdfBtn) exportPdfBtn.addEventListener("click", () => Exporter.exportAsPDF());
-    if (copyPlainTextBtn) copyPlainTextBtn.addEventListener("click", () => this.copyPlain());
-    if (copyHTMLBtn) copyHTMLBtn.addEventListener("click", () => this.copyHTML());
-    if (resetContentBtn) resetContentBtn.addEventListener("click", () => {
-      localStorage.removeItem(this.autoSaveKey);
-      this.editor.innerHTML = "<h1>Start writing your content here...</h1>";
-      this.showStatus("Reset");
+  if (exportDocBtn) exportDocBtn.addEventListener("click", () => Exporter.exportAsWord());
+  if (exportPdfBtn) exportPdfBtn.addEventListener("click", () => Exporter.exportAsPDF());
+  if (previewBtn) previewBtn.addEventListener("click", () => Exporter.previewContent());
+
+  this.editor.addEventListener("input", () => this.scheduleAutoSave());
+
+  const fileInput = document.getElementById("imageFileInput");
+  if (fileInput) {
+    fileInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.execCommand("insertImage", false, ev.target.result);
+      };
+      reader.readAsDataURL(file);
+      fileInput.value = "";
     });
-    if (clearFormattingBtn) clearFormattingBtn.addEventListener("click", () => this.clearFormatting());
   }
+
+  const copyPlainTextBtn = document.getElementById("copyPlainTextBtn");
+  const copyHTMLBtn = document.getElementById("copyHTMLBtn");
+  const resetContentBtn = document.getElementById("resetContentBtn");
+  const clearFormattingBtn = document.getElementById("clearFormattingBtn");
+
+  if (copyPlainTextBtn) copyPlainTextBtn.addEventListener("click", () => this.copyPlain());
+  if (copyHTMLBtn) copyHTMLBtn.addEventListener("click", () => this.copyHTML());
+  if (resetContentBtn) resetContentBtn.addEventListener("click", () => {
+    localStorage.removeItem(this.autoSaveKey);
+    this.editor.innerHTML = "<h1>Start writing your content here...</h1>";
+    this.showStatus("Reset");
+  });
+  if (clearFormattingBtn) clearFormattingBtn.addEventListener("click", () => this.clearFormatting());
+}
+
   initAutoSave() {
     this.scheduleAutoSave(true);
     setInterval(() => this.saveToLocalStorage(), this.autoSaveIntervalMs);
@@ -344,31 +351,31 @@ class Exporter {
     document.body.removeChild(link);
   }
 
-  static async exportAsPDF() {
-  const editor = document.getElementById("editor");
-  const title = (document.getElementById("docTitle")?.value || "Document").replace(/[\\/:*?"<>|]/g, "");
-  const author = (document.getElementById("docAuthor")?.value || "Unknown").replace(/[\\/:*?"<>|]/g, "");
+static async exportAsPDF() {
+   const editor = document.getElementById("editor");
+   const title = (document.getElementById("docTitle")?.value || "Document").replace(/[\\/:*?"<>|]/g, "");
+ const author = (document.getElementById("docAuthor")?.value || "Unknown").replace(/[\\/:*?"<>|]/g, "");
 
   const wrapper = document.createElement("div");
-  wrapper.className = "pdf-wrapper";
-  wrapper.style.background = "#ffffff";
-  wrapper.style.padding = "20px";
-  wrapper.style.maxWidth = "800px";
-  wrapper.style.margin = "0 auto";
+   wrapper.className = "pdf-wrapper";
+   wrapper.style.background = "#ffffff";
+   wrapper.style.padding = "20px";
+   wrapper.style.maxWidth = "800px";
+   wrapper.style.margin = "0 auto";
 
-  wrapper.innerHTML = `
-    <div class="pdf-meta" style="text-align:center; margin-bottom:20px;">
-      <h1>${title}</h1>
-      <h4>Author: ${author}</h4>
-      <hr/>
-    </div>
-    <div class="pdf-content"></div>
-  `;
+   wrapper.innerHTML = `
+     <div class="pdf-meta" style="text-align:center; margin-bottom:20px;">
+       <h1>${title}</h1>
+       <h4>Author: ${author}</h4>
+       <hr/>
+     </div>
+     <div class="pdf-content"></div>
+   `;
 
-  const clonedEditor = editor.cloneNode(true);
-  wrapper.querySelector(".pdf-content").appendChild(clonedEditor);
+   const clonedEditor = editor.cloneNode(true);
+   wrapper.querySelector(".pdf-content").appendChild(clonedEditor);
 
-  document.body.appendChild(wrapper);
+   document.body.appendChild(wrapper);
 
   const opt = {
     margin: 0.5,
@@ -380,7 +387,7 @@ class Exporter {
   };
 
   try {
-    await new Promise(r => setTimeout(r, 100)); 
+    await new Promise(r => setTimeout(r, 100)); // ensure DOM render
     await html2pdf().from(wrapper).set(opt).save();
   } catch (err) {
     console.error("PDF export failed", err);
@@ -404,10 +411,5 @@ class Exporter {
 }
 document.addEventListener("DOMContentLoaded", () => {
   window.editorInstance = new Editor("editor");
-  const exportDocBtn = document.getElementById("exportDocBtn");
-  const exportPdfBtn = document.getElementById("exportPdfBtn");
-  const previewBtn = document.getElementById("previewBtn");
-  if (exportDocBtn) exportDocBtn.addEventListener("click", () => Exporter.exportAsWord());
-  if (exportPdfBtn) exportPdfBtn.addEventListener("click", () => Exporter.exportAsPDF());
-  if (previewBtn) previewBtn.addEventListener("click", () => Exporter.previewContent());
+  
 });
